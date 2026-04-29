@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D.A.R. Method™ — Strength & Satisfaction Index™</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dg: #1C2B1E;
+  --mg: #4A7C59;
+  --lg: #D4E8DA;
+  --gold: #C9A84C;
+  --gold-l: #F5EDD0;
+  --cream: #FAF7F2;
+  --warm: #8C8074;
+  --black: #1C1C1C;
+  --white: #FFFFFF;
+  --purple: #534AB7;
+  --purple-l: #EEEDFE;
+  --teal: #1D9E75;
+  --teal-l: #E1F5EE;
+  --amber: #BA7517;
+  --amber-l: #FAEEDA;
+  --red: #A32D2D;
+  --red-l: #FCEBEB;
+  --blue: #185FA5;
+  --blue-l: #E6F1FB;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--black);
+  min-height: 100vh;
+}
+
+/* ── SCREENS ── */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; }
+
+/* ── NAV ── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--dg);
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+  border-bottom: 2px solid var(--gold);
+}
+.nav-brand { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 16px; letter-spacing: .04em; }
+.nav-sub { font-family: 'DM Mono', monospace; color: var(--mg); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.progress-steps { display: flex; gap: 6px; }
+.step-dot { width: 8px; height: 8px; border-radius: 50%; background: #2D4033; transition: background .3s; }
+.step-dot.done { background: var(--mg); }
+.step-dot.active { background: var(--gold); }
+
+/* ── HERO (INTRO) ── */
+.hero {
+  min-height: calc(100vh - 56px);
+  display: grid; grid-template-columns: 1fr 1fr;
+}
+.hero-left {
+  background: var(--dg);
+  padding: 80px 60px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.hero-left::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 70%, rgba(74,124,89,.25) 0%, transparent 60%);
+}
+.hero-badge {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid var(--gold);
+  padding: 5px 12px; border-radius: 2px; margin-bottom: 28px;
+  position: relative;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 60px); line-height: 1.1;
+  color: #FAF7F2; margin-bottom: 12px;
+  position: relative;
+}
+.hero-title em { color: var(--gold); font-style: italic; }
+.hero-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; color: var(--mg);
+  font-style: italic; margin-bottom: 32px; position: relative;
+}
+.hero-desc {
+  font-size: 14px; line-height: 1.7; color: #8BA892; max-width: 420px;
+  position: relative; margin-bottom: 48px;
+}
+.hero-stats { display: flex; gap: 32px; position: relative; }
+.stat-val { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--gold); display: block; }
+.stat-lbl { font-size: 11px; color: #5A7562; text-transform: uppercase; letter-spacing: .06em; }
+
+.hero-right {
+  padding: 80px 60px;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--cream);
+}
+.form-card {
+  background: white;
+  border: 1px solid #E8E2D9;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 4px 40px rgba(28,43,30,.06);
+}
+.form-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--dg); margin-bottom: 6px; }
+.form-sub { font-size: 13px; color: var(--warm); margin-bottom: 28px; line-height: 1.5; }
+.field { margin-bottom: 18px; }
+.field label { display: block; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--warm); margin-bottom: 6px; }
+.field input, .field select {
+  width: 100%; padding: 11px 14px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px;
+  border: 1px solid #DDD8D0; border-radius: 8px;
+  background: var(--cream); color: var(--black);
+  transition: border .2s;
+}
+.field input:focus, .field select:focus { outline: none; border-color: var(--mg); background: white; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.info-box {
+  background: var(--dg); border-radius: 8px; padding: 16px;
+  margin-bottom: 24px;
+}
+.info-box p { font-size: 12px; color: #8BA892; line-height: 1.6; }
+.info-box strong { color: var(--gold); }
+
+.btn-primary {
+  width: 100%; padding: 14px;
+  background: var(--gold); color: var(--dg);
+  font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+  border: none; border-radius: 8px; cursor: pointer;
+  letter-spacing: .02em; transition: all .2s;
+}
+.btn-primary:hover { background: #B8962A; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,168,76,.3); }
+
+.btn-secondary {
+  padding: 10px 20px;
+  background: transparent; color: var(--dg);
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+  border: 1px solid #DDD8D0; border-radius: 8px; cursor: pointer;
+  transition: all .2s;
+}
+.btn-secondary:hover { border-color: var(--mg); color: var(--mg); }
+
+.btn-green {
+  padding: 12px 24px;
+  background: var(--mg); color: white;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+  border: none; border-radius: 8px; cursor: pointer;
+  transition: all .2s;
+}
+.btn-green:hover { background: var(--dg); }
+
+.btn-dark {
+  padding: 12px 24px;
+  background: var(--dg); color: var(--gold);
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+  border: none; border-radius: 8px; cursor: pointer;
+  transition: all .2s;
+}
+.btn-dark:hover { background: #0E1710; }
+
+/* ── ASSESSMENT SCREEN ── */
+.assess-layout {
+  display: grid; grid-template-columns: 280px 1fr;
+  min-height: calc(100vh - 56px);
+}
+.assess-sidebar {
+  background: var(--dg); padding: 32px 24px;
+  position: sticky; top: 56px; height: calc(100vh - 56px);
+  overflow-y: auto;
+}
+.sidebar-section { margin-bottom: 28px; }
+.sidebar-label {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--mg);
+  margin-bottom: 12px;
+}
+.sidebar-profile { }
+.profile-name { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold); }
+.profile-role { font-size: 12px; color: #5A7562; margin-top: 2px; }
+
+.section-nav { display: flex; flex-direction: column; gap: 4px; }
+.section-nav-item {
+  padding: 10px 14px; border-radius: 6px;
+  font-size: 13px; color: #5A7562; cursor: pointer;
+  display: flex; align-items: center; gap: 10px;
+  transition: all .2s;
+}
+.section-nav-item.active { background: rgba(201,168,76,.12); color: var(--gold); }
+.section-nav-item.completed { color: var(--mg); }
+.section-nav-item .check { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; }
+.section-nav-item.completed .check { background: var(--mg); border-color: var(--mg); color: white; }
+.section-nav-item.active .check { border-color: var(--gold); }
+
+.score-preview { background: rgba(255,255,255,.04); border-radius: 8px; padding: 16px; }
+.score-preview-val { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--gold); }
+.score-preview-lbl { font-size: 11px; color: #5A7562; }
+.score-bars { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.score-bar-item { }
+.score-bar-lbl { font-size: 10px; color: #5A7562; margin-bottom: 3px; }
+.score-bar-track { height: 4px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 2px; transition: width .4s ease; }
+
+.assess-main { padding: 48px 60px; max-width: 800px; }
+.section-header { margin-bottom: 40px; }
+.section-eyebrow {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 8px;
+}
+.section-title { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--dg); margin-bottom: 8px; }
+.section-desc { font-size: 14px; color: var(--warm); line-height: 1.6; max-width: 520px; }
+
+/* Scale legend */
+.scale-legend {
+  display: flex; gap: 0;
+  border: 1px solid #E8E2D9; border-radius: 8px; overflow: hidden;
+  margin-bottom: 32px;
+}
+.scale-item { flex: 1; padding: 10px 8px; text-align: center; font-size: 11px; }
+.scale-item:not(:last-child) { border-right: 1px solid #E8E2D9; }
+.scale-num { font-family: 'DM Mono', monospace; font-size: 16px; font-weight: 500; color: var(--dg); display: block; }
+.scale-txt { color: var(--warm); font-size: 10px; }
+
+/* Question cards */
+.q-card {
+  background: white; border: 1px solid #E8E2D9; border-radius: 10px;
+  padding: 24px; margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(28,43,30,.04);
+  transition: border-color .2s, box-shadow .2s;
+}
+.q-card:hover { border-color: #C8C0B4; box-shadow: 0 4px 20px rgba(28,43,30,.08); }
+.q-card.complete { border-color: var(--lg); }
+.q-num {
+  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .1em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
+}
+.q-text { font-size: 15px; color: var(--dg); line-height: 1.5; font-weight: 500; margin-bottom: 6px; }
+.q-note { font-size: 11px; color: var(--warm); font-style: italic; margin-bottom: 16px; }
+.q-note:empty { display: none; margin: 0; }
+
+.ratings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.rating-col { }
+.rating-col-label {
+  font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.col-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.col-dot.self { background: var(--purple); }
+.col-dot.peer { background: var(--teal); }
+.rating-col-label.self-label { color: var(--purple); }
+.rating-col-label.peer-label { color: var(--teal); }
+
+.rating-btns { display: flex; gap: 4px; }
+.r-btn {
+  flex: 1; padding: 8px 4px;
+  font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500;
+  background: var(--cream); border: 1.5px solid #DDD8D0;
+  border-radius: 6px; cursor: pointer; text-align: center; color: var(--warm);
+  transition: all .15s;
+}
+.r-btn:hover { border-color: var(--mg); color: var(--mg); background: var(--teal-l); }
+.r-btn.sel-self { background: var(--purple); border-color: var(--purple); color: white; }
+.r-btn.sel-peer { background: var(--teal); border-color: var(--teal); color: white; }
+
+.q-gap-display {
+  margin-top: 12px; padding: 8px 12px;
+  border-radius: 6px; font-size: 12px;
+  display: none; align-items: center; gap: 8px;
+}
+.q-gap-display.show { display: flex; }
+
+/* Nav buttons */
+.assess-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 40px; padding-top: 24px; border-top: 1px solid #E8E2D9;
+}
+.completion-count { font-size: 13px; color: var(--warm); }
+.completion-count strong { color: var(--dg); }
+
+/* ── RESULTS SCREEN ── */
+.results-wrap { padding: 0 0 80px; }
+
+.results-hero {
+  background: var(--dg); padding: 60px;
+  display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: center;
+}
+.results-hero-left { }
+.results-eyebrow { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.results-name { font-family: 'Playfair Display', serif; font-size: 40px; color: #FAF7F2; line-height: 1.1; margin-bottom: 6px; }
+.results-role { font-size: 14px; color: #5A7562; margin-bottom: 24px; }
+.results-date { font-family: 'DM Mono', monospace; font-size: 11px; color: #3A5040; }
+
+.ssi-dial {
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: conic-gradient(var(--gold) var(--pct, 0%), rgba(255,255,255,.06) 0%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; flex-shrink: 0;
+}
+.ssi-inner {
+  width: 140px; height: 140px; border-radius: 50%;
+  background: var(--dg); border: 2px solid rgba(201,168,76,.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ssi-num { font-family: 'Playfair Display', serif; font-size: 48px; color: var(--gold); line-height: 1; }
+.ssi-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .1em; color: var(--mg); text-transform: uppercase; margin-top: 2px; }
+
+.results-body { padding: 48px 60px; }
+
+.r-section { margin-bottom: 48px; }
+.r-section-title {
+  font-family: 'Playfair Display', serif; font-size: 22px; color: var(--dg);
+  margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+}
+.r-section-title::after { content: ''; flex: 1; height: 1px; background: #E8E2D9; }
+
+/* Metric cards */
+.metric-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+.metric-card {
+  background: white; border: 1px solid #E8E2D9; border-radius: 10px; padding: 20px;
+  box-shadow: 0 2px 8px rgba(28,43,30,.04);
+}
+.mc-label { font-size: 11px; color: var(--warm); margin-bottom: 6px; }
+.mc-val { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--dg); }
+.mc-sub { font-size: 11px; color: var(--warm); margin-top: 4px; }
+.mc-pill {
+  display: inline-block; font-size: 10px; font-weight: 500;
+  padding: 3px 8px; border-radius: 4px; margin-top: 6px;
+}
+
+/* Section score bars */
+.section-score-bars { display: flex; flex-direction: column; gap: 20px; }
+.ssb-item { }
+.ssb-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
+.ssb-name { font-size: 14px; font-weight: 500; color: var(--dg); }
+.ssb-scores { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--warm); }
+.ssb-bars { display: flex; flex-direction: column; gap: 4px; }
+.ssb-bar-row { display: flex; align-items: center; gap: 10px; }
+.ssb-bar-type { font-size: 10px; color: var(--warm); width: 28px; }
+.ssb-track { flex: 1; height: 8px; background: #F0EBE3; border-radius: 4px; overflow: hidden; }
+.ssb-fill { height: 100%; border-radius: 4px; transition: width .6s ease; }
+.ssb-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--warm); width: 36px; text-align: right; }
+.gap-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 4px;
+}
+
+/* Item heatmap */
+.heatmap-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.heatmap-table th {
+  text-align: left; padding: 10px 12px;
+  font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: white; background: var(--dg);
+}
+.heatmap-table td { padding: 10px 12px; border-bottom: 1px solid #F0EBE3; vertical-align: middle; }
+.heatmap-table tr:hover td { background: var(--cream); }
+.item-code { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); }
+.item-text-short { color: var(--dg); font-size: 12px; }
+.score-cell { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; text-align: center; }
+
+/* Mode profile */
+.mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.mode-card {
+  border: 2px solid #E8E2D9; border-radius: 10px; padding: 18px;
+  text-align: center; transition: all .2s;
+}
+.mode-card.primary { border-color: var(--gold); background: var(--gold-l); }
+.mode-icon { font-size: 28px; margin-bottom: 8px; }
+.mode-name { font-size: 13px; font-weight: 600; color: var(--dg); margin-bottom: 4px; }
+.mode-score { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--dg); }
+.mode-label { font-size: 10px; color: var(--warm); text-transform: uppercase; letter-spacing: .06em; }
+.mode-badge { font-size: 9px; font-weight: 600; padding: 2px 7px; border-radius: 3px; margin-top: 6px; display: inline-block; }
+
+/* Phase recommendation */
+.phase-card {
+  border-radius: 12px; overflow: hidden;
+  border: 2px solid var(--gold);
+}
+.phase-card-header { padding: 24px 28px; }
+.phase-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+.phase-name { font-family: 'Playfair Display', serif; font-size: 28px; }
+.phase-card-body { padding: 24px 28px; border-top: 1px solid rgba(0,0,0,.08); background: white; }
+.phase-insight { font-size: 14px; line-height: 1.7; color: var(--dg); margin-bottom: 16px; }
+.insight-items { list-style: none; }
+.insight-items li { font-size: 13px; color: var(--warm); padding: 6px 0; border-bottom: 1px solid #F0EBE3; line-height: 1.5; }
+.insight-items li::before { content: '→ '; color: var(--mg); font-weight: 600; }
+
+/* Flags */
+.flag-card {
+  border-radius: 10px; overflow: hidden;
+  margin-bottom: 12px;
+}
+.flag-header { padding: 14px 18px; display: flex; align-items: center; gap: 10px; }
+.flag-icon { font-size: 18px; }
+.flag-title { font-size: 14px; font-weight: 600; }
+.flag-body { padding: 14px 18px; background: white; border: 1px solid #E8E2D9; border-top: none; border-radius: 0 0 10px 10px; font-size: 13px; color: var(--warm); line-height: 1.6; }
+
+/* Report action bar */
+.report-actions {
+  background: var(--dg); padding: 24px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.report-actions-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold); }
+.report-actions-sub { font-size: 13px; color: #5A7562; margin-top: 2px; }
+.report-btns { display: flex; gap: 12px; }
+
+/* ── PRINT STYLES ── */
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  body { background: white; }
+  .screen.active { display: block; }
+}
+.print-only { display: none; }
+
+/* ── PRACTITIONER REPORT ── */
+.prac-report {
+  background: white; padding: 60px; max-width: 1000px; margin: 0 auto;
+}
+.prac-report h1 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--dg); margin-bottom: 4px; }
+.prac-report h2 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--dg); margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); }
+.prac-report p { font-size: 13px; color: var(--warm); line-height: 1.6; margin-bottom: 10px; }
+.prac-report .report-meta { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--warm); margin-bottom: 24px; }
+
+.prac-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 24px; }
+.prac-table th { background: var(--dg); color: var(--gold); padding: 9px 12px; text-align: left; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.prac-table td { padding: 9px 12px; border-bottom: 1px solid #F0EBE3; vertical-align: middle; }
+.prac-table tr:nth-child(even) td { background: var(--cream); }
+.prac-table .code { font-family: 'DM Mono', monospace; color: var(--gold); font-size: 11px; }
+.prac-table .num { font-family: 'DM Mono', monospace; text-align: center; font-size: 13px; font-weight: 500; }
+.prac-table .gap-pos { color: var(--amber); }
+.prac-table .gap-neg { color: var(--blue); }
+.prac-table .gap-zero { color: var(--teal); }
+.prac-table .flag-cell { font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 3px; display: inline-block; }
+
+.formula-block {
+  background: var(--dg); color: #8BA892;
+  font-family: 'DM Mono', monospace; font-size: 12px;
+  padding: 20px; border-radius: 8px; margin: 16px 0;
+  line-height: 1.8; white-space: pre-wrap;
+}
+.formula-block .highlight { color: var(--gold); }
+
+.score-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+.sum-card { border: 1px solid #E8E2D9; border-radius: 8px; padding: 16px; }
+.sum-card h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--warm); margin-bottom: 10px; }
+.sum-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+.sum-key { color: var(--warm); }
+.sum-val { font-family: 'DM Mono', monospace; font-weight: 500; color: var(--dg); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav no-print">
+  <div>
+    <div class="nav-brand">D.A.R. Method™</div>
+    <div class="nav-sub">Strength & Satisfaction Index™</div>
+  </div>
+  <div class="nav-right">
+    <div class="progress-steps" id="progress-dots">
+      <div class="step-dot active" id="dot-0"></div>
+      <div class="step-dot" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+      <div class="step-dot" id="dot-3"></div>
+      <div class="step-dot" id="dot-4"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- SCREEN 0: INTRO -->
+<div class="screen active" id="screen-0">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">Proprietary Assessment System © 2025</div>
+      <h1 class="hero-title">Strength &<br><em>Satisfaction</em><br>Index™</h1>
+      <p class="hero-subtitle">Discover. Align. Rise.</p>
+      <p class="hero-desc">A dual-input, gap-analysis scoring system that measures the distance between how you see yourself and how others experience you — across career, personal contentment, and core strengths.</p>
+      <div class="hero-stats">
+        <div><span class="stat-val">24</span><span class="stat-lbl">Questions</span></div>
+        <div><span class="stat-val">3</span><span class="stat-lbl">Domains</span></div>
+        <div><span class="stat-val">0–100</span><span class="stat-lbl">SSI Score™</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="form-card">
+        <h2 class="form-title">Begin your assessment</h2>
+        <p class="form-sub">Enter your details to personalise your report. All information is used solely to generate your SSI™ profile.</p>
+        <div class="info-box">
+          <p>You will rate each item <strong>twice</strong> — once as <strong>Self</strong> (your honest view) and once as <strong>Peer</strong> (how you believe others experience you). The gap between the two is where the insight lives.</p>
+        </div>
+        <div class="field"><label>Full name</label><input type="text" id="inp-name" placeholder="e.g. Sarah Johnson" /></div>
+        <div class="field-row">
+          <div class="field"><label>Current role</label><input type="text" id="inp-role" placeholder="e.g. Marketing Manager" /></div>
+          <div class="field"><label>Industry</label><input type="text" id="inp-industry" placeholder="e.g. Technology" /></div>
+        </div>
+        <div class="field"><label>Ideal role / direction</label><input type="text" id="inp-ideal" placeholder="e.g. Entrepreneur, Executive Coach" /></div>
+        <div class="field"><label>Practitioner name (optional)</label><input type="text" id="inp-prac" placeholder="e.g. Rashi M." /></div>
+        <button class="btn-primary" onclick="startAssessment()">Begin Assessment →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 1-3: ASSESSMENT -->
+<div class="screen" id="screen-assess">
+  <div class="assess-layout">
+    <aside class="assess-sidebar no-print">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Participant</div>
+        <div class="sidebar-profile">
+          <div class="profile-name" id="sb-name">—</div>
+          <div class="profile-role" id="sb-role">—</div>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Sections</div>
+        <div class="section-nav" id="section-nav">
+          <div class="section-nav-item active" id="nav-career" onclick="jumpSection(0)">
+            <span class="check" id="chk-career"></span> Career Happiness
+          </div>
+          <div class="section-nav-item" id="nav-personal" onclick="jumpSection(1)">
+            <span class="check" id="chk-personal"></span> Personal Contentment
+          </div>
+          <div class="section-nav-item" id="nav-strength" onclick="jumpSection(2)">
+            <span class="check" id="chk-strength"></span> Strength Signature
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Live Score Preview</div>
+        <div class="score-preview">
+          <div class="score-preview-val" id="live-ssi">—</div>
+          <div class="score-preview-lbl">SSI Score™ (live)</div>
+          <div class="score-bars">
+            <div class="score-bar-item">
+              <div class="score-bar-lbl">Career</div>
+              <div class="score-bar-track"><div class="score-bar-fill" id="lb-career" style="width:0%;background:var(--mg)"></div></div>
+            </div>
+            <div class="score-bar-item">
+              <div class="score-bar-lbl">Personal</div>
+              <div class="score-bar-track"><div class="score-bar-fill" id="lb-personal" style="width:0%;background:var(--gold)"></div></div>
+            </div>
+            <div class="score-bar-item">
+              <div class="score-bar-lbl">Strength</div>
+              <div class="score-bar-track"><div class="score-bar-fill" id="lb-strength" style="width:0%;background:var(--purple)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <main class="assess-main" id="assess-main">
+      <!-- injected by JS -->
+    </main>
+  </div>
+</div>
+
+<!-- SCREEN: RESULTS -->
+<div class="screen" id="screen-results">
+  <div class="results-wrap" id="results-wrap">
+    <!-- injected by JS -->
+  </div>
+</div>
+
+<!-- SCREEN: CLIENT REPORT (print) -->
+<div class="screen" id="screen-client-report">
+  <div style="padding:24px 60px;" class="no-print">
+    <div style="display:flex;gap:12px;align-items:center;">
+      <button class="btn-secondary" onclick="showScreen('screen-results')">← Back to Results</button>
+      <button class="btn-green" onclick="window.print()">🖨 Print / Save as PDF</button>
+      <button class="btn-secondary" onclick="showScreen('screen-prac-report')">View Practitioner Report →</button>
+    </div>
+  </div>
+  <div id="client-report-body"></div>
+</div>
+
+<!-- SCREEN: PRACTITIONER REPORT (print) -->
+<div class="screen" id="screen-prac-report">
+  <div style="padding:24px 60px;" class="no-print">
+    <div style="display:flex;gap:12px;align-items:center;">
+      <button class="btn-secondary" onclick="showScreen('screen-results')">← Back to Results</button>
+      <button class="btn-green" onclick="window.print()">🖨 Print / Save as PDF</button>
+      <button class="btn-secondary" onclick="showScreen('screen-client-report')">View Client Report →</button>
+    </div>
+  </div>
+  <div id="prac-report-body"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════════════════
+const SECTIONS = [
+  {
+    id: 'career', label: 'Career Happiness', eyebrow: 'Section 1 of 3 — 10 items',
+    desc: 'Rate each statement for your current role — from your own perspective (Self) and how you believe peers or managers would rate you (Peer).',
+    questions: [
+      { id:'C01', code:'C-01', text:'I have freedom to operate and make decisions at work.', note:'' },
+      { id:'C02', code:'C-02', text:'My work challenges me in ways that stretch my capabilities.', note:'' },
+      { id:'C03', code:'C-03', text:'I can manage my work and personal life choices without constant conflict.', note:'' },
+      { id:'C04', code:'C-04', text:'My work does not create excessive or unmanageable stress.', note:'Reverse-framed: 5 = very low stress, 1 = very high stress' },
+      { id:'C05', code:'C-05', text:'I feel I am growing professionally in my current role.', note:'' },
+      { id:'C06', code:'C-06', text:'My core strengths are actively used and valued at work.', note:'' },
+      { id:'C07', code:'C-07', text:'I genuinely enjoy and have fun doing my work.', note:'' },
+      { id:'C08', code:'C-08', text:'My work gives my life meaning and a sense of purpose.', note:'' },
+      { id:'C09', code:'C-09', text:'Time flows by naturally when I am working — I reach a state of flow.', note:'' },
+      { id:'C10', code:'C-10', text:'Politics and dynamics do not overshadow the pleasure of my work.', note:'Reverse-framed: 5 = politics-free environment' },
+    ]
+  },
+  {
+    id: 'personal', label: 'Personal Contentment', eyebrow: 'Section 2 of 3 — 6 items',
+    desc: 'Rate each statement reflecting your life outside of work — your time, energy, and sense of balance.',
+    questions: [
+      { id:'P01', code:'P-01', text:'I spend enough quality time with family and friends.', note:'' },
+      { id:'P02', code:'P-02', text:'I have time for a well-defined hobby or creative pursuit.', note:'' },
+      { id:'P03', code:'P-03', text:'I exercise or do physical activity that supports my health regularly.', note:'' },
+      { id:'P04', code:'P-04', text:'I find time for my own growth, learning, and personal development.', note:'' },
+      { id:'P05', code:'P-05', text:'I regularly take time off from work to rest and recharge.', note:'' },
+      { id:'P06', code:'P-06', text:'I take vacations or meaningful breaks throughout the year.', note:'' },
+    ]
+  },
+  {
+    id: 'strength', label: 'Strength Signature', eyebrow: 'Section 3 of 3 — 8 items',
+    desc: 'Rate how strongly each strength shows up — and how peers would rate the same. This forms your Contribution Mode™ profile.',
+    questions: [
+      { id:'S01', code:'S-01', text:'I naturally generate new ideas and creative solutions.', note:'Contribution Mode: Ideas', dim:'Ideas' },
+      { id:'S02', code:'S-02', text:'I build and maintain strong relationships with ease.', note:'Contribution Mode: People', dim:'People' },
+      { id:'S03', code:'S-03', text:'I create structure, systems, and processes that make things work.', note:'Contribution Mode: Systems', dim:'Systems' },
+      { id:'S04', code:'S-04', text:'I drive outcomes, take ownership, and deliver results consistently.', note:'Contribution Mode: Results', dim:'Results' },
+      { id:'S05', code:'S-05', text:'I communicate ideas clearly in a way that resonates with others.', note:'Communication Architecture™', dim:'Comm' },
+      { id:'S06', code:'S-06', text:'I make confident decisions, especially under pressure.', note:'Decision Fingerprint™', dim:'Decision' },
+      { id:'S07', code:'S-07', text:'I naturally energise and influence the people around me.', note:'Leadership Edge™', dim:'Leadership' },
+      { id:'S08', code:'S-08', text:'I identify what drains my energy and choose differently.', note:'Energy Signature™', dim:'Energy' },
+    ]
+  }
+];
+
+// State
+let participant = {};
+let ratings = {};
+let currentSection = 0;
+let results = null;
+
+// ═══════════════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function updateDots(step) {
+  for(let i=0;i<5;i++){
+    const d = document.getElementById('dot-'+i);
+    d.className = 'step-dot' + (i<step?' done':i===step?' active':'');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// START
+// ═══════════════════════════════════════════════════════════════════════
+function startAssessment() {
+  const name = document.getElementById('inp-name').value.trim();
+  if(!name){ alert('Please enter your name.'); return; }
+  participant = {
+    name: name || 'Participant',
+    role: document.getElementById('inp-role').value || 'Current Role',
+    industry: document.getElementById('inp-industry').value || '',
+    ideal: document.getElementById('inp-ideal').value || 'Ideal Direction',
+    practitioner: document.getElementById('inp-prac').value || 'D.A.R. Practitioner',
+    date: new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})
+  };
+  document.getElementById('sb-name').textContent = participant.name;
+  document.getElementById('sb-role').textContent = participant.role + (participant.industry ? ' · '+participant.industry : '');
+  currentSection = 0;
+  renderSection(0);
+  showScreen('screen-assess');
+  updateDots(1);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// RENDER SECTION
+// ═══════════════════════════════════════════════════════════════════════
+function renderSection(si) {
+  currentSection = si;
+  const sec = SECTIONS[si];
+  const main = document.getElementById('assess-main');
+
+  // Update nav
+  document.querySelectorAll('.section-nav-item').forEach((el,i) => {
+    el.classList.toggle('active', i===si);
+    el.classList.toggle('completed', isSectionComplete(i));
+  });
+  document.querySelectorAll('.check').forEach((el,i) => {
+    el.textContent = isSectionComplete(i) ? '✓' : (i+1);
+  });
+
+  let html = `
+    <div class="section-header">
+      <div class="section-eyebrow">${sec.eyebrow}</div>
+      <h2 class="section-title">${sec.label}</h2>
+      <p class="section-desc">${sec.desc}</p>
+    </div>
+    <div class="scale-legend">
+      ${[1,2,3,4,5].map((n,i)=>`<div class="scale-item"><span class="scale-num">${n}</span><span class="scale-txt">${['Strongly<br>Disagree','Disagree','Neutral','Agree','Strongly<br>Agree'][i]}</span></div>`).join('')}
+    </div>
+  `;
+
+  sec.questions.forEach((q, qi) => {
+    const selfVal = ratings[q.id+'_self'] || 0;
+    const peerVal = ratings[q.id+'_peer'] || 0;
+    const isComplete = selfVal>0 && peerVal>0;
+    const gap = selfVal>0&&peerVal>0 ? selfVal-peerVal : null;
+    const gapInfo = gap!==null ? getGapInfo(gap) : null;
+
+    html += `
+      <div class="q-card ${isComplete?'complete':''}" id="qcard-${q.id}">
+        <div class="q-num">${q.code} · ${sec.label}</div>
+        <div class="q-text">${q.text}</div>
+        ${q.note ? `<div class="q-note">${q.note}</div>` : '<div class="q-note"></div>'}
+        <div class="ratings-grid">
+          <div class="rating-col">
+            <div class="rating-col-label self-label"><span class="col-dot self"></span> Self</div>
+            <div class="rating-btns">
+              ${[1,2,3,4,5].map(v=>`<button class="r-btn ${selfVal===v?'sel-self':''}" onclick="setRating('${q.id}','self',${v},this)">${v}</button>`).join('')}
+            </div>
+          </div>
+          <div class="rating-col">
+            <div class="rating-col-label peer-label"><span class="col-dot peer"></span> Peer</div>
+            <div class="rating-btns">
+              ${[1,2,3,4,5].map(v=>`<button class="r-btn ${peerVal===v?'sel-peer':''}" onclick="setRating('${q.id}','peer',${v},this)">${v}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+        ${gapInfo ? `<div class="q-gap-display show" style="background:${gapInfo.bg};color:${gapInfo.color}">
+          <span style="font-size:14px">${gapInfo.icon}</span>
+          <span style="font-size:12px;font-weight:500">Gap: ${gap>0?'+':''}${gap} — ${gapInfo.label}</span>
+        </div>` : `<div class="q-gap-display" id="gap-${q.id}"></div>`}
+      </div>
+    `;
+  });
+
+  const isLast = si === SECTIONS.length-1;
+  const completedCount = sec.questions.filter(q => ratings[q.id+'_self']>0 && ratings[q.id+'_peer']>0).length;
+
+  html += `
+    <div class="assess-footer">
+      <div class="completion-count"><strong>${completedCount}</strong> of <strong>${sec.questions.length}</strong> items completed in this section</div>
+      <div style="display:flex;gap:10px;">
+        ${si>0 ? `<button class="btn-secondary" onclick="renderSection(${si-1})">← Previous</button>` : ''}
+        <button class="${isLast?'btn-green':'btn-primary'}" onclick="${isLast?'calculateAndShow()':'renderSection('++(si)+')'}">
+          ${isLast ? 'Generate My Results →' : 'Next Section →'}
+        </button>
+      </div>
+    </div>
+  `;
+
+  main.innerHTML = html;
+  main.scrollTop = 0;
+  window.scrollTo(0,0);
+  updateLiveScore();
+}
+
+function jumpSection(si) { renderSection(si); }
+
+function isSectionComplete(si) {
+  return SECTIONS[si].questions.every(q => ratings[q.id+'_self']>0 && ratings[q.id+'_peer']>0);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// RATING
+// ═══════════════════════════════════════════════════════════════════════
+function setRating(qid, type, val, btn) {
+  ratings[qid+'_'+type] = val;
+  const card = btn.closest('.rating-col');
+  card.querySelectorAll('.r-btn').forEach(b => { b.classList.remove('sel-self','sel-peer'); });
+  btn.classList.add(type==='self'?'sel-self':'sel-peer');
+  // Update card state & gap
+  const self = ratings[qid+'_self']||0;
+  const peer = ratings[qid+'_peer']||0;
+  const qcard = document.getElementById('qcard-'+qid);
+  if(self>0&&peer>0){
+    qcard.classList.add('complete');
+    const gap = self-peer;
+    const gi = getGapInfo(gap);
+    const gapEl = qcard.querySelector('.q-gap-display');
+    gapEl.className='q-gap-display show';
+    gapEl.style.background=gi.bg; gapEl.style.color=gi.color;
+    gapEl.innerHTML=`<span style="font-size:14px">${gi.icon}</span><span style="font-size:12px;font-weight:500">Gap: ${gap>0?'+':''}${gap} — ${gi.label}</span>`;
+  }
+  updateLiveScore();
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// SCORING ENGINE
+// ═══════════════════════════════════════════════════════════════════════
+function norm(raw) { return (raw-1)*25; }
+
+function getGapInfo(gap) {
+  if(gap>=0.8) return {label:'Significant overrating',icon:'⚠',bg:'#FEF3E2',color:'#925800',cls:'gap-over'};
+  if(gap>=0.3) return {label:'Mild overrating',icon:'↑',bg:'#FAEEDA',color:var_amber(),cls:'gap-mild-over'};
+  if(gap>-0.3) return {label:'Aligned',icon:'✓',bg:'#E1F5EE',color:'#085041',cls:'gap-eq'};
+  if(gap>-0.8) return {label:'Mild underrating',icon:'↓',bg:'#EEEDFE',color:'#3C3489',cls:'gap-mild-under'};
+  return {label:'Significant underrating',icon:'⚡',bg:'#E6F1FB',color:'#0C447C',cls:'gap-under'};
+}
+function var_amber(){ return '#633806'; }
+
+function calcSectionScores(secId) {
+  const sec = SECTIONS.find(s=>s.id===secId);
+  const selfVals = sec.questions.map(q => norm(ratings[q.id+'_self']||3));
+  const peerVals = sec.questions.map(q => norm(ratings[q.id+'_peer']||3));
+  const selfAvg = selfVals.reduce((a,b)=>a+b,0)/selfVals.length;
+  const peerAvg = peerVals.reduce((a,b)=>a+b,0)/peerVals.length;
+  return {
+    selfAvg: Math.round(selfAvg*10)/10,
+    peerAvg: Math.round(peerAvg*10)/10,
+    composite: Math.round(((selfAvg+peerAvg)/2)*10)/10,
+    gap: Math.round((selfAvg-peerAvg)*10)/10,
+    items: sec.questions.map((q,i)=>({
+      ...q,
+      selfRaw: ratings[q.id+'_self']||3,
+      peerRaw: ratings[q.id+'_peer']||3,
+      selfNorm: selfVals[i],
+      peerNorm: peerVals[i],
+      gapRaw: (ratings[q.id+'_self']||3)-(ratings[q.id+'_peer']||3),
+      gapNorm: selfVals[i]-peerVals[i],
+    }))
+  };
+}
+
+function calcModeScores() {
+  const modes = ['Ideas','People','Systems','Results'];
+  const modeItems = { Ideas:'S01', People:'S02', Systems:'S03', Results:'S04' };
+  let scores = {};
+  modes.forEach(m => {
+    const qid = modeItems[m];
+    const s = norm(ratings[qid+'_self']||3);
+    const p = norm(ratings[qid+'_peer']||3);
+    scores[m] = Math.round(((s+p)/2)*10)/10;
+  });
+  const sorted = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  const primary = sorted[0][0];
+  const isDual = sorted[1][1] >= sorted[0][1]-7.5; // 0.3 on 5-pt scale = 7.5 on 100
+  return { scores, primary, secondary: isDual?sorted[1][0]:null, sorted };
+}
+
+function calcSSI(career, personal, strength) {
+  return Math.round(((career.composite+personal.composite+strength.composite)/3)*10)/10;
+}
+
+function getPhase(ssi) {
+  if(ssi>=70) return { phase:'RISE™', color:'#085041', bg:'#E1F5EE', border:'#1D9E75' };
+  if(ssi>=45) return { phase:'ALIGN™', color:'#633806', bg:'#FAEEDA', border:'#C9A84C' };
+  return { phase:'DISCOVER™', color:'#3C3489', bg:'#EEEDFE', border:'#534AB7' };
+}
+
+function getBurnoutFlag(personal, career) {
+  const p05self = ratings['P05_self']||3;
+  const c04self = ratings['C04_self']||3;
+  return personal.composite < 35 || (p05self<=2 && c04self<=2) || (career.composite>60 && c04self===1);
+}
+
+function getImposterFlag(allItems) {
+  const sigUnderItems = allItems.filter(it => it.gapRaw <= -0.8);
+  const strSec = SECTIONS.find(s=>s.id==='strength');
+  const strSelfAvg = strSec.questions.reduce((a,q)=>a+norm(ratings[q.id+'_self']||3),0)/strSec.questions.length;
+  const strPeerAvg = strSec.questions.reduce((a,q)=>a+norm(ratings[q.id+'_peer']||3),0)/strSec.questions.length;
+  return sigUnderItems.length>=3 && (strPeerAvg-strSelfAvg)>=15;
+}
+
+function updateLiveScore() {
+  const career = calcSectionScores('career');
+  const personal = calcSectionScores('personal');
+  const strength = calcSectionScores('strength');
+  const ssi = calcSSI(career,personal,strength);
+  const answeredAny = Object.keys(ratings).length>0;
+  document.getElementById('live-ssi').textContent = answeredAny ? Math.round(ssi) : '—';
+  document.getElementById('lb-career').style.width = career.composite+'%';
+  document.getElementById('lb-personal').style.width = personal.composite+'%';
+  document.getElementById('lb-strength').style.width = strength.composite+'%';
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// CALCULATE & SHOW RESULTS
+// ═══════════════════════════════════════════════════════════════════════
+function calculateAndShow() {
+  const career = calcSectionScores('career');
+  const personal = calcSectionScores('personal');
+  const strength = calcSectionScores('strength');
+  const ssi = calcSSI(career,personal,strength);
+  const phase = getPhase(ssi);
+  const modes = calcModeScores();
+  const allItems = [...career.items,...personal.items,...strength.items];
+  const burnout = getBurnoutFlag(personal,career);
+  const imposter = getImposterFlag(allItems);
+
+  results = { career, personal, strength, ssi, phase, modes, burnout, imposter, allItems, ssiRounded: Math.round(ssi) };
+
+  renderResults();
+  showScreen('screen-results');
+  updateDots(4);
+}
+
+function gapPill(gap, norm=false) {
+  const g = norm ? gap/25 : gap;
+  const gi = getGapInfo(g);
+  return `<span class="gap-tag" style="background:${gi.bg};color:${gi.color}">${gi.icon} ${gi.label}</span>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// RENDER RESULTS
+// ═══════════════════════════════════════════════════════════════════════
+function renderResults() {
+  const { career, personal, strength, ssi, phase, modes, burnout, imposter, allItems, ssiRounded } = results;
+  const pct = (ssiRounded/100*360).toFixed(1);
+
+  const sectionData = [
+    { label:'Career Happiness', data:career, color:'var(--mg)' },
+    { label:'Personal Contentment', data:personal, color:'var(--gold)' },
+    { label:'Strength Signature', data:strength, color:'var(--purple)' },
+  ];
+
+  const phaseInsights = getPhaseInsights(results);
+
+  const modeIcons = { Ideas:'💡', People:'🤝', Systems:'⚙️', Results:'🎯' };
+  const modeSorted = modes.sorted;
+
+  let html = `
+    <div class="results-hero no-print">
+      <div class="results-hero-left">
+        <div class="results-eyebrow">D.A.R. Method™ — Assessment Complete</div>
+        <div class="results-name">${participant.name}</div>
+        <div class="results-role">${participant.role}${participant.industry?' · '+participant.industry:''} → ${participant.ideal}</div>
+        <div class="results-date">Assessment date: ${participant.date} · Practitioner: ${participant.practitioner}</div>
+      </div>
+      <div class="ssi-dial" style="--pct:${ssiRounded*3.6}deg;background:conic-gradient(var(--gold) ${ssiRounded*3.6}deg, rgba(255,255,255,.06) 0)">
+        <div class="ssi-inner">
+          <div class="ssi-num">${ssiRounded}</div>
+          <div class="ssi-label">SSI Score™</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="report-actions no-print">
+      <div>
+        <div class="report-actions-title">Generate Reports</div>
+        <div class="report-actions-sub">Two reports available — client-facing and practitioner technical detail</div>
+      </div>
+      <div class="report-btns">
+        <button class="btn-secondary" onclick="generateClientReport()">📄 Client Report</button>
+        <button class="btn-dark" onclick="generatePracReport()">📊 Practitioner Report</button>
+      </div>
+    </div>
+
+    <div class="results-body">
+      <!-- Summary metrics -->
+      <div class="r-section">
+        <div class="r-section-title">Score Summary</div>
+        <div class="metric-row">
+          <div class="metric-card">
+            <div class="mc-label">SSI Score™</div>
+            <div class="mc-val" style="color:var(--gold)">${ssiRounded}</div>
+            <div class="mc-sub">Composite 0–100</div>
+            <div class="mc-pill" style="background:${phase.bg};color:${phase.color};font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;display:inline-block;margin-top:6px">${phase.phase}</div>
+          </div>
+          <div class="metric-card">
+            <div class="mc-label">Career Happiness</div>
+            <div class="mc-val">${Math.round(career.composite)}</div>
+            <div class="mc-sub">Self ${Math.round(career.selfAvg)} · Peer ${Math.round(career.peerAvg)}</div>
+            ${gapPill(career.gap,true)}
+          </div>
+          <div class="metric-card">
+            <div class="mc-label">Personal Contentment</div>
+            <div class="mc-val">${Math.round(personal.composite)}</div>
+            <div class="mc-sub">Self ${Math.round(personal.selfAvg)} · Peer ${Math.round(personal.peerAvg)}</div>
+            ${gapPill(personal.gap,true)}
+          </div>
+          <div class="metric-card">
+            <div class="mc-label">Strength Signature</div>
+            <div class="mc-val">${Math.round(strength.composite)}</div>
+            <div class="mc-sub">Self ${Math.round(strength.selfAvg)} · Peer ${Math.round(strength.peerAvg)}</div>
+            ${gapPill(strength.gap,true)}
+          </div>
+        </div>
+      </div>
+
+      <!-- Section bars -->
+      <div class="r-section">
+        <div class="r-section-title">Section Score Analysis</div>
+        <div class="section-score-bars">
+          ${sectionData.map(sec=>`
+            <div class="ssb-item">
+              <div class="ssb-header">
+                <div class="ssb-name">${sec.label} ${gapPill(sec.data.gap,true)}</div>
+                <div class="ssb-scores">Self ${Math.round(sec.data.selfAvg)} · Peer ${Math.round(sec.data.peerAvg)} · Composite ${Math.round(sec.data.composite)}</div>
+              </div>
+              <div class="ssb-bars">
+                <div class="ssb-bar-row"><span class="ssb-bar-type">Self</span><div class="ssb-track"><div class="ssb-fill" style="width:${sec.data.selfAvg}%;background:var(--purple)"></div></div><span class="ssb-pct">${Math.round(sec.data.selfAvg)}</span></div>
+                <div class="ssb-bar-row"><span class="ssb-bar-type">Peer</span><div class="ssb-track"><div class="ssb-fill" style="width:${sec.data.peerAvg}%;background:var(--teal)"></div></div><span class="ssb-pct">${Math.round(sec.data.peerAvg)}</span></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Item heatmap -->
+      <div class="r-section">
+        <div class="r-section-title">Item-Level Gap Heatmap</div>
+        <table class="heatmap-table">
+          <thead><tr>
+            <th>Code</th><th>Question</th>
+            <th style="text-align:center">Self</th><th style="text-align:center">Peer</th>
+            <th style="text-align:center">Gap</th><th>Signal</th>
+          </tr></thead>
+          <tbody>
+          ${allItems.map(it=>{
+            const gi = getGapInfo(it.gapRaw);
+            return `<tr>
+              <td><span class="item-code">${it.code}</span></td>
+              <td><span class="item-text-short">${it.text.length>55?it.text.slice(0,53)+'…':it.text}</span></td>
+              <td class="score-cell">${it.selfRaw}</td>
+              <td class="score-cell">${it.peerRaw}</td>
+              <td class="score-cell" style="color:${gi.color}">${it.gapRaw>0?'+':''}${it.gapRaw}</td>
+              <td>${gapPill(it.gapRaw)}</td>
+            </tr>`;
+          }).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Contribution Mode -->
+      <div class="r-section">
+        <div class="r-section-title">Contribution Mode™ Profile</div>
+        <div class="mode-grid">
+          ${modeSorted.map(([mode,score])=>{
+            const isPrimary = mode===modes.primary;
+            const isDual = modes.secondary && (mode===modes.secondary||mode===modes.primary);
+            return `<div class="mode-card ${isPrimary?'primary':''}">
+              <div class="mode-icon">${modeIcons[mode]||'⭐'}</div>
+              <div class="mode-name">${mode} Mode™</div>
+              <div class="mode-score">${Math.round(score)}</div>
+              <div class="mode-label">Score / 100</div>
+              ${isPrimary?`<div class="mode-badge" style="background:var(--gold-l);color:var(--amber)">Primary Mode™</div>`:''}
+              ${!isPrimary&&isDual?`<div class="mode-badge" style="background:var(--lg);color:var(--mg)">Dual Mode™</div>`:''}
+            </div>`;
+          })}
+        </div>
+        <p style="font-size:13px;color:var(--warm);line-height:1.6">
+          Primary Contribution Mode™: <strong style="color:var(--dg)">${modes.primary}${modes.secondary?' + '+modes.secondary:''} Mode™</strong>.
+          ${modes.secondary ? `This Dual-Mode™ classification indicates the two modes are within the 7.5-point threshold, meaning both are strongly present.` : `You demonstrate a clear and dominant ${modes.primary} Mode™.`}
+        </p>
+      </div>
+
+      <!-- Phase Recommendation -->
+      <div class="r-section">
+        <div class="r-section-title">D.A.R. Phase™ Recommendation</div>
+        <div class="phase-card" style="border-color:${phase.border}">
+          <div class="phase-card-header" style="background:${phase.bg}">
+            <div class="phase-tag" style="color:${phase.color}">Your recommended entry phase</div>
+            <div class="phase-name" style="color:${phase.color};font-family:'Playfair Display',serif">${phase.phase}</div>
+          </div>
+          <div class="phase-card-body">
+            <p class="phase-insight">${phaseInsights.summary}</p>
+            <ul class="insight-items">
+              ${phaseInsights.points.map(p=>`<li>${p}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flags -->
+      ${burnout||imposter ? `
+      <div class="r-section">
+        <div class="r-section-title">Clinical Flags</div>
+        ${burnout?`<div class="flag-card"><div class="flag-header" style="background:#FEF3E2"><span class="flag-icon">🔥</span><span class="flag-title" style="color:#925800">Burnout Risk Flag™</span></div><div class="flag-body">The Personal Contentment section or specific stress/rest items triggered this flag. The individual is showing signs of depletion that will ultimately undermine professional performance. Practitioners must address personal recovery before advancing alignment or rise work. This is a mandatory protocol note.</div></div>` : ''}
+        ${imposter?`<div class="flag-card"><div class="flag-header" style="background:var(--blue-l)"><span class="flag-icon">⚡</span><span class="flag-title" style="color:var(--blue)">Imposter Syndrome Signal™</span></div><div class="flag-body">Three or more items show significant underrating gaps, and peer scores on the Strength Signature section substantially exceed self-scores. External performance is stronger than internal confidence. Requires specific identity and evidence-gathering work in the Discover™ phase before any Align™ work begins.</div></div>` : ''}
+      </div>` : ''}
+
+    </div>
+  `;
+
+  document.getElementById('results-wrap').innerHTML = html;
+}
+
+function getPhaseInsights(res) {
+  const { ssiRounded, phase, modes, career, personal, strength } = res;
+  if(ssiRounded>=70) return {
+    summary: `Your SSI Score™ of ${ssiRounded} places you firmly in the Rise™ phase. Your strengths are activated, your self-awareness is calibrated, and you are operating with real momentum. The focus now is amplification — taking your ${modes.primary} Mode™ into higher-stakes contexts.`,
+    points: [
+      `Top strength: ${modes.primary} Mode™ — lead with this in every high-visibility opportunity.`,
+      career.gap>12.5 ? `Career gap signal: You may be overestimating your impact in some career areas — seek specific peer feedback before expanding visibility.` : `Career alignment is strong — continue building in this domain.`,
+      personal.composite<50 ? `Personal depletion warning: Even at Rise™, sustainable performance requires personal recovery. Prioritise at least one personal contentment domain.` : `Personal foundation is solid — this supports sustained high performance.`,
+      `Next step: Enter the 90-day Rise Cycle™ beginning with the Ignite™ module.`,
+    ]
+  };
+  if(ssiRounded>=45) return {
+    summary: `Your SSI Score™ of ${ssiRounded} places you in the Align™ phase. Your strengths are real and present — ${modes.primary} Mode™ is your natural edge — but your daily systems, habits, and messaging are not yet fully structured around them. The Alignment Blueprint™ will change that.`,
+    points: [
+      `Primary Contribution Mode™ is ${modes.primary}${modes.secondary?' + '+modes.secondary:''} — this is your foundation for alignment.`,
+      Math.abs(career.gap)>12.5 ? `Career gap present: ${career.gap>0?'You may be overestimating some career strengths':'Peers see more in you than you claim — a confidence gap to address'}.` : `Career self-perception is reasonably calibrated.`,
+      personal.composite<40 ? `Personal depletion is significant — the Alignment Blueprint™ must include a personal recovery track before professional work begins.` : `Personal foundation is adequate to support alignment work.`,
+      `Next step: Complete the Alignment Gap Model™ (AGM™) with a certified D.A.R. Practitioner™.`,
+    ]
+  };
+  return {
+    summary: `Your SSI Score™ of ${ssiRounded} places you in the Discover™ phase. This is not a deficit — it is a starting point. The most significant leverage at this stage is building accurate self-knowledge: understanding your ${modes.primary} Mode™ in full context before any strategic work begins.`,
+    points: [
+      `${modes.primary} Mode™ shows the strongest signal — this is the anchor for your Discover Declaration™.`,
+      res.imposter ? `Imposter Syndrome Signal™ is active: peers see considerably more than you are claiming. The Discover phase will surface this evidence.` : `Focus on clarifying your natural edge through the SSP™ deep-dive process.`,
+      personal.composite<35 ? `Personal depletion is severe — this must be addressed as the first priority before any professional clarity work.` : `Personal foundation is present enough to support Discover work.`,
+      `Next step: Book a Discover session with a Certified D.A.R. Practitioner™. Administer the full Energy Map™ protocol.`,
+    ]
+  };
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// CLIENT REPORT
+// ═══════════════════════════════════════════════════════════════════════
+function generateClientReport() {
+  const { career, personal, strength, ssi, phase, modes, burnout, imposter, ssiRounded } = results;
+  const phaseInsights = getPhaseInsights(results);
+  const modeIcons = { Ideas:'💡', People:'🤝', Systems:'⚙️', Results:'🎯' };
+
+  const html = `
+  <div style="background:var(--dg);padding:48px 60px;color:#FAF7F2;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start">
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px">D.A.R. Method™ — Strength & Satisfaction Index™</div>
+      <div style="font-family:'Playfair Display',serif;font-size:36px;margin-bottom:6px">${participant.name}</div>
+      <div style="font-size:14px;color:#8BA892;margin-bottom:4px">${participant.role}${participant.industry?' · '+participant.industry:''}</div>
+      <div style="font-size:14px;color:#5A7562">Ideal direction: ${participant.ideal}</div>
+      <div style="margin-top:24px;font-size:12px;color:#3A5040">Assessment date: ${participant.date} · Practitioner: ${participant.practitioner}</div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-size:72px;color:var(--gold);line-height:1">${ssiRounded}</div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--mg);text-transform:uppercase">SSI Score™</div>
+      <div style="margin-top:12px;display:inline-block;padding:6px 16px;border-radius:4px;font-size:13px;font-weight:600;background:${phase.bg};color:${phase.color}">${phase.phase}</div>
+    </div>
+  </div>
+
+  <div style="padding:48px 60px;background:white">
+    <h2 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--dg);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--gold)">Your Score Summary</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px">
+      ${[
+        {label:'Career Happiness',val:Math.round(career.composite),sub:`Self ${Math.round(career.selfAvg)} · Peer ${Math.round(career.peerAvg)}`},
+        {label:'Personal Contentment',val:Math.round(personal.composite),sub:`Self ${Math.round(personal.selfAvg)} · Peer ${Math.round(personal.peerAvg)}`},
+        {label:'Strength Signature',val:Math.round(strength.composite),sub:`Self ${Math.round(strength.selfAvg)} · Peer ${Math.round(strength.peerAvg)}`}
+      ].map(m=>`<div style="border:1px solid #E8E2D9;border-radius:10px;padding:20px">
+        <div style="font-size:11px;color:var(--warm);margin-bottom:6px">${m.label}</div>
+        <div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--dg)">${m.val}</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--warm);margin-top:4px">${m.sub}</div>
+      </div>`).join('')}
+    </div>
+
+    <h2 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--dg);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--gold)">Your Contribution Mode™</h2>
+    <p style="font-size:14px;color:var(--warm);line-height:1.7;margin-bottom:20px">The Contribution Mode™ is how you most naturally add value — the style that produces the greatest impact with the least friction when you are operating from strength.</p>
+    <div style="background:var(--gold-l);border:2px solid var(--gold);border-radius:10px;padding:24px;margin-bottom:24px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:6px">Your Primary Mode™</div>
+      <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--dg)">${modeIcons[modes.primary]||'⭐'} ${modes.primary}${modes.secondary?' + '+modes.secondary:''} Mode™</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:32px">
+      ${modes.sorted.map(([mode,score])=>`<div style="border:${mode===modes.primary?'2px solid var(--gold)':'1px solid #E8E2D9'};border-radius:8px;padding:14px;text-align:center">
+        <div style="font-size:22px;margin-bottom:4px">${modeIcons[mode]||'⭐'}</div>
+        <div style="font-size:12px;font-weight:500;color:var(--dg)">${mode}</div>
+        <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--dg)">${Math.round(score)}</div>
+      </div>`).join('')}
+    </div>
+
+    <h2 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--dg);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--gold)">Your D.A.R. Pathway™</h2>
+    <div style="border-radius:10px;overflow:hidden;border:2px solid ${phase.border};margin-bottom:32px">
+      <div style="padding:20px 24px;background:${phase.bg}">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:${phase.color};margin-bottom:4px">Recommended entry phase</div>
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:${phase.color}">${phase.phase}</div>
+      </div>
+      <div style="padding:20px 24px;background:white">
+        <p style="font-size:14px;color:var(--dg);line-height:1.7;margin-bottom:14px">${phaseInsights.summary}</p>
+        <ul style="list-style:none;padding:0">
+          ${phaseInsights.points.map(p=>`<li style="font-size:13px;color:var(--warm);padding:7px 0;border-bottom:1px solid #F0EBE3;line-height:1.5"><span style="color:var(--mg);font-weight:600">→ </span>${p}</li>`).join('')}
+        </ul>
+      </div>
+    </div>
+
+    ${burnout||imposter?`
+    <h2 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--dg);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--gold)">Important Flags</h2>
+    ${burnout?`<div style="background:#FEF3E2;border-left:4px solid #925800;border-radius:6px;padding:16px;margin-bottom:12px"><div style="font-weight:600;color:#925800;margin-bottom:4px">🔥 Burnout Risk Flag™</div><p style="font-size:13px;color:#633806;line-height:1.6;margin:0">Your assessment is flagging signs of personal depletion. Before focusing on professional goals, prioritise recovery and restoration. This is the most important action item from your results.</p></div>`:''}
+    ${imposter?`<div style="background:var(--blue-l);border-left:4px solid var(--blue);border-radius:6px;padding:16px;margin-bottom:12px"><div style="font-weight:600;color:var(--blue);margin-bottom:4px">⚡ Imposter Syndrome Signal™</div><p style="font-size:13px;color:#0C447C;line-height:1.6;margin:0">The data shows that peers see considerably more in you than you are currently claiming. Your strengths are more visible to others than they are to you. This is the core work of your Discover™ phase.</p></div>`:''}
+    `:''}
+
+    <div style="background:var(--dg);border-radius:10px;padding:24px 28px;margin-top:32px;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);margin-bottom:6px">Your Next Step</div>
+      <p style="font-size:14px;color:#8BA892;line-height:1.6;margin-bottom:0">${phaseInsights.points[phaseInsights.points.length-1]}</p>
+    </div>
+
+    <div style="margin-top:48px;padding-top:24px;border-top:1px solid #E8E2D9;text-align:center">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--warm);text-transform:uppercase">D.A.R. Method™ · Strength & Satisfaction Index™ · © 2025 · All Rights Reserved</div>
+    </div>
+  </div>
+  `;
+  document.getElementById('client-report-body').innerHTML = html;
+  showScreen('screen-client-report');
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// PRACTITIONER REPORT
+// ═══════════════════════════════════════════════════════════════════════
+function generatePracReport() {
+  const { career, personal, strength, ssi, phase, modes, burnout, imposter, allItems, ssiRounded } = results;
+
+  const secRows = (items) => items.map(it => {
+    const gi = getGapInfo(it.gapRaw);
+    const gapCls = it.gapRaw>0.3?'gap-pos':it.gapRaw<-0.3?'gap-neg':'gap-zero';
+    return `<tr>
+      <td><span class="code">${it.code}</span></td>
+      <td style="font-size:12px;color:var(--dg);max-width:240px">${it.text}</td>
+      <td class="num">${it.selfRaw}</td>
+      <td class="num">${it.peerRaw}</td>
+      <td class="num">${it.selfNorm}</td>
+      <td class="num">${it.peerNorm}</td>
+      <td class="num ${gapCls}">${it.gapRaw>0?'+':''}${it.gapRaw}</td>
+      <td class="num ${gapCls}">${it.gapNorm>0?'+':''}${Math.round(it.gapNorm)}</td>
+      <td><span class="flag-cell" style="background:${getGapInfo(it.gapRaw).bg};color:${getGapInfo(it.gapRaw).color}">${getGapInfo(it.gapRaw).icon} ${getGapInfo(it.gapRaw).label}</span></td>
+    </tr>`;
+  }).join('');
+
+  const html = `
+  <div class="prac-report">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px;padding-bottom:24px;border-bottom:3px solid var(--gold)">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">PRACTITIONER REPORT — CONFIDENTIAL</div>
+        <h1>SSI™ Technical Score Report</h1>
+        <div class="report-meta">Participant: ${participant.name} · Role: ${participant.role} · Date: ${participant.date} · Practitioner: ${participant.practitioner}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'Playfair Display',serif;font-size:48px;color:var(--gold);line-height:1">${ssiRounded}</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--warm);text-transform:uppercase;letter-spacing:.08em">SSI Score™</div>
+        <div style="margin-top:6px;display:inline-block;padding:4px 12px;border-radius:4px;font-size:12px;font-weight:600;background:${phase.bg};color:${phase.color}">${phase.phase}</div>
+      </div>
+    </div>
+
+    <h2>1. Score Calculation — Step by Step</h2>
+    <div class="formula-block">
+<span class="highlight">NORMALISATION FORMULA</span>  Norm(raw) = (raw − 1) × 25  →  scale 1–5 becomes 0–100
+
+<span class="highlight">SECTION SCORES</span>
+  Career Self avg   = Σ(Norm(C-01..C-10 Self)) ÷ 10  =  ${career.selfAvg}
+  Career Peer avg   = Σ(Norm(C-01..C-10 Peer)) ÷ 10  =  ${career.peerAvg}
+  Career Composite  = (Self + Peer) ÷ 2              =  ${career.composite}
+  Career Gap        = Self − Peer                     =  ${career.gap > 0 ? '+' : ''}${career.gap}
+
+  Personal Self avg  = Σ(Norm(P-01..P-06 Self)) ÷ 6  =  ${personal.selfAvg}
+  Personal Peer avg  = Σ(Norm(P-01..P-06 Peer)) ÷ 6  =  ${personal.peerAvg}
+  Personal Composite = (Self + Peer) ÷ 2             =  ${personal.composite}
+  Personal Gap       = Self − Peer                    =  ${personal.gap > 0 ? '+' : ''}${personal.gap}
+
+  Strength Self avg  = Σ(Norm(S-01..S-08 Self)) ÷ 8  =  ${strength.selfAvg}
+  Strength Peer avg  = Σ(Norm(S-01..S-08 Peer)) ÷ 8  =  ${strength.peerAvg}
+  Strength Composite = (Self + Peer) ÷ 2             =  ${strength.composite}
+  Strength Gap       = Self − Peer                    =  ${strength.gap > 0 ? '+' : ''}${strength.gap}
+
+<span class="highlight">SSI SCORE™</span>
+  = (Career Composite + Personal Composite + Strength Composite) ÷ 3
+  = (${career.composite} + ${personal.composite} + ${strength.composite}) ÷ 3
+  = ${((career.composite+personal.composite+strength.composite)/3).toFixed(2)}  →  Rounded: <span class="highlight">${ssiRounded}</span>
+
+<span class="highlight">PHASE ASSIGNMENT</span>
+  SSI ${ssiRounded} → ${ssiRounded>=70?'70–100':''}${ssiRounded>=45&&ssiRounded<70?'45–69':''}${ssiRounded<45?'0–44':''} range → <span class="highlight">${phase.phase}</span></div>
+
+    <div class="score-summary-grid">
+      <div class="sum-card">
+        <h4>Career Happiness</h4>
+        <div class="sum-row"><span class="sum-key">Self average (normalised)</span><span class="sum-val">${career.selfAvg}</span></div>
+        <div class="sum-row"><span class="sum-key">Peer average (normalised)</span><span class="sum-val">${career.peerAvg}</span></div>
+        <div class="sum-row"><span class="sum-key">Section composite</span><span class="sum-val">${career.composite}</span></div>
+        <div class="sum-row"><span class="sum-key">Section gap (S–P)</span><span class="sum-val">${career.gap>0?'+':''}${career.gap}</span></div>
+        <div class="sum-row"><span class="sum-key">Gap signal</span><span class="sum-val">${getGapInfo(career.gap/25).label}</span></div>
+      </div>
+      <div class="sum-card">
+        <h4>Personal Contentment</h4>
+        <div class="sum-row"><span class="sum-key">Self average (normalised)</span><span class="sum-val">${personal.selfAvg}</span></div>
+        <div class="sum-row"><span class="sum-key">Peer average (normalised)</span><span class="sum-val">${personal.peerAvg}</span></div>
+        <div class="sum-row"><span class="sum-key">Section composite</span><span class="sum-val">${personal.composite}</span></div>
+        <div class="sum-row"><span class="sum-key">Section gap (S–P)</span><span class="sum-val">${personal.gap>0?'+':''}${personal.gap}</span></div>
+        <div class="sum-row"><span class="sum-key">Gap signal</span><span class="sum-val">${getGapInfo(personal.gap/25).label}</span></div>
+      </div>
+      <div class="sum-card">
+        <h4>Strength Signature™</h4>
+        <div class="sum-row"><span class="sum-key">Self average (normalised)</span><span class="sum-val">${strength.selfAvg}</span></div>
+        <div class="sum-row"><span class="sum-key">Peer average (normalised)</span><span class="sum-val">${strength.peerAvg}</span></div>
+        <div class="sum-row"><span class="sum-key">Section composite</span><span class="sum-val">${strength.composite}</span></div>
+        <div class="sum-row"><span class="sum-key">Section gap (S–P)</span><span class="sum-val">${strength.gap>0?'+':''}${strength.gap}</span></div>
+        <div class="sum-row"><span class="sum-key">Gap signal</span><span class="sum-val">${getGapInfo(strength.gap/25).label}</span></div>
+      </div>
+    </div>
+
+    <h2>2. Complete Item-Level Data Table</h2>
+    <table class="prac-table">
+      <thead><tr>
+        <th>Code</th><th>Question</th>
+        <th>Self (raw)</th><th>Peer (raw)</th>
+        <th>Self (norm)</th><th>Peer (norm)</th>
+        <th>Gap (raw)</th><th>Gap (norm)</th>
+        <th>Signal</th>
+      </tr></thead>
+      <tbody>
+      <tr style="background:var(--dg)"><td colspan="9" style="color:var(--gold);font-size:11px;font-weight:600;letter-spacing:.05em;padding:8px 12px">SECTION 1: CAREER HAPPINESS</td></tr>
+      ${secRows(career.items)}
+      <tr style="background:#F7F5F1"><td colspan="3" style="font-size:11px;font-weight:600;color:var(--warm);padding:8px 12px">Section averages</td>
+        <td colspan="1"></td>
+        <td class="num" style="font-weight:600">${career.selfAvg}</td>
+        <td class="num" style="font-weight:600">${career.peerAvg}</td>
+        <td colspan="1"></td>
+        <td class="num" style="font-weight:600">${career.gap>0?'+':''}${career.gap}</td>
+        <td style="font-weight:600;font-size:11px">Composite: ${career.composite}</td>
+      </tr>
+      <tr style="background:var(--dg)"><td colspan="9" style="color:var(--gold);font-size:11px;font-weight:600;letter-spacing:.05em;padding:8px 12px">SECTION 2: PERSONAL CONTENTMENT</td></tr>
+      ${secRows(personal.items)}
+      <tr style="background:#F7F5F1"><td colspan="3" style="font-size:11px;font-weight:600;color:var(--warm);padding:8px 12px">Section averages</td>
+        <td colspan="1"></td>
+        <td class="num" style="font-weight:600">${personal.selfAvg}</td>
+        <td class="num" style="font-weight:600">${personal.peerAvg}</td>
+        <td colspan="1"></td>
+        <td class="num" style="font-weight:600">${personal.gap>0?'+':''}${personal.gap}</td>
+        <td style="font-weight:600;font-size:11px">Composite: ${personal.composite}</td>
+      </tr>
+      <tr style="background:var(--dg)"><td colspan="9" style="color:var(--gold);font-size:11px;font-weight:600;letter-spacing:.05em;padding:8px 12px">SECTION 3: STRENGTH SIGNATURE™</td></tr>
+      ${secRows(strength.items)}
+      <tr style="background:#F7F5F1"><td colspan="3" style="font-size:11px;font-weight:600;color:var(--warm);padding:8px 12px">Section averages</td>
+        <td colspan="1"></td>
+        <td class="num" style="font-weight:600">${strength.selfAvg}</td>
+        <td class="num" style="font-weight:600">${strength.peerAvg}</td>
+        <td colspan="1"></td>
+        <td class="num" style="font-weight:600">${strength.gap>0?'+':''}${strength.gap}</td>
+        <td style="font-weight:600;font-size:11px">Composite: ${strength.composite}</td>
+      </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Contribution Mode™ Scores</h2>
+    <table class="prac-table">
+      <thead><tr><th>Mode</th><th>Self (raw)</th><th>Peer (raw)</th><th>Self (norm)</th><th>Peer (norm)</th><th>Mode Score™</th><th>Rank</th><th>Classification</th></tr></thead>
+      <tbody>
+      ${['Ideas','People','Systems','Results'].map((m,i)=>{
+        const qids = {Ideas:'S01',People:'S02',Systems:'S03',Results:'S04'};
+        const qid = qids[m];
+        const sr = ratings[qid+'_self']||3;
+        const pr = ratings[qid+'_peer']||3;
+        const sn = norm(sr); const pn = norm(pr);
+        const ms = (sn+pn)/2;
+        const rank = modes.sorted.findIndex(([md])=>md===m)+1;
+        const cls = m===modes.primary?'Primary Mode™':(modes.secondary&&m===modes.secondary?'Dual Mode™ (secondary)':'');
+        return `<tr>
+          <td style="font-weight:500;color:var(--dg)">${m} Mode™</td>
+          <td class="num">${sr}</td><td class="num">${pr}</td>
+          <td class="num">${sn}</td><td class="num">${pn}</td>
+          <td class="num" style="font-size:16px;font-weight:600;color:${m===modes.primary?'var(--gold)':'var(--dg)'}">${Math.round(ms)}</td>
+          <td class="num">#${rank}</td>
+          <td><span class="flag-cell" style="background:${m===modes.primary?'var(--gold-l)':'var(--cream)'};color:${m===modes.primary?'var(--amber)':'var(--warm)'}">${cls||'—'}</span></td>
+        </tr>`;
+      }).join('')}
+      </tbody>
+    </table>
+    <p><strong>Dual-Mode™ threshold:</strong> 7.5 points on normalised scale (≡ 0.3 on raw 1–5 scale). ${modes.secondary?`${modes.primary} and ${modes.secondary} are within threshold → Dual-Mode™ classification.`:`No secondary mode within threshold. Clear primary: ${modes.primary} Mode™.`}</p>
+
+    <h2>4. Clinical Flags Assessment</h2>
+    <table class="prac-table">
+      <thead><tr><th>Flag</th><th>Status</th><th>Trigger conditions</th><th>Triggered?</th></tr></thead>
+      <tbody>
+      <tr>
+        <td style="font-weight:500">Burnout Risk Flag™</td>
+        <td><span class="flag-cell" style="background:${burnout?'#FEF3E2':'var(--teal-l)'};color:${burnout?'#925800':'#085041'}">${burnout?'⚠ TRIGGERED':'✓ Clear'}</span></td>
+        <td style="font-size:11px;color:var(--warm)">Personal composite &lt;35, OR C-04+P-05 both ≤2, OR Career &gt;60 AND C-04=1</td>
+        <td style="font-size:12px;color:var(--warm)">
+          Personal composite: ${Math.round(personal.composite)} (threshold: 35)<br>
+          C-04 self: ${ratings['C04_self']||3} · P-05 self: ${ratings['P05_self']||3}
+        </td>
+      </tr>
+      <tr>
+        <td style="font-weight:500">Imposter Syndrome Signal™</td>
+        <td><span class="flag-cell" style="background:${imposter?'var(--blue-l)':'var(--teal-l)'};color:${imposter?'var(--blue)':'#085041'}">${imposter?'⚡ TRIGGERED':'✓ Clear'}</span></td>
+        <td style="font-size:11px;color:var(--warm)">≥3 items with gap ≤−0.8 raw AND Strength Peer−Self ≥15 normalised</td>
+        <td style="font-size:12px;color:var(--warm)">
+          Sig. underrating items: ${results.allItems.filter(it=>it.gapRaw<=-0.8).length} (threshold: 3)<br>
+          Strength Peer−Self: ${Math.round(strength.peerAvg-strength.selfAvg)} (threshold: 15)
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Gap Analysis Summary</h2>
+    <table class="prac-table">
+      <thead><tr><th>Signal type</th><th>Count</th><th>Item codes</th><th>Practitioner priority</th></tr></thead>
+      <tbody>
+      ${[
+        {type:'Significant overrating (≥+0.8)',filter:it=>it.gapRaw>=0.8,pri:'Immediate: reality testing, specific peer feedback'},
+        {type:'Mild overrating (+0.3 to +0.79)',filter:it=>it.gapRaw>=0.3&&it.gapRaw<0.8,pri:'Monitor: targeted reflection'},
+        {type:'Aligned (−0.29 to +0.29)',filter:it=>Math.abs(it.gapRaw)<0.3,pri:'Affirm: trust anchors'},
+        {type:'Mild underrating (−0.3 to −0.79)',filter:it=>it.gapRaw<=-0.3&&it.gapRaw>-0.8,pri:'Develop: confidence building'},
+        {type:'Significant underrating (≤−0.8)',filter:it=>it.gapRaw<=-0.8,pri:'Immediate: identity and evidence work'},
+      ].map(row=>{
+        const items = results.allItems.filter(row.filter);
+        return `<tr>
+          <td style="font-size:12px">${row.type}</td>
+          <td class="num" style="font-weight:600">${items.length}</td>
+          <td style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gold)">${items.map(i=>i.code).join(', ')||'—'}</td>
+          <td style="font-size:11px;color:var(--warm)">${row.pri}</td>
+        </tr>`;
+      }).join('')}
+      </tbody>
+    </table>
+
+    <div style="margin-top:40px;padding:20px 24px;background:var(--dg);border-radius:8px;display:flex;justify-content:space-between;align-items:center">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--mg);text-transform:uppercase">D.A.R. Method™ · SSI™ Practitioner Report · Confidential · © 2025</div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold)">${participant.name} · ${participant.date}</div>
+    </div>
+  </div>`;
+
+  document.getElementById('prac-report-body').innerHTML = html;
+  showScreen('screen-prac-report');
+}
+</script>
+</body>
+</html>
